@@ -57,10 +57,12 @@ namespace CRUDExample.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+
             List<CountryResponse> countries = _countriesService.GetAllCountries();
-            ViewBag.Countries = countries.Select(temp => new SelectListItem() { Text = temp.CountryName, Value = temp.CountryID.ToString() });
 
-
+            ViewBag.Countries = countries.Select(temp =>
+    new SelectListItem() { Text = temp.CountryName, Value = temp.CountryID.ToString() }
+);
             return View();
         }
 
